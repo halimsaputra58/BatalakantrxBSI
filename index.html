@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BSI - Batalkan Transaksi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+            background-color: #f8f9fa;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .header {
+            background-color: white;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+            border-bottom: 1px solid #e0e0e0;
+        }
+        
+        .header img {
+            max-width: 100px;
+            height: auto;
+        }
+        
+        .main-content {
+            flex: 1;
+            padding: 40px 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 500px;
+        }
+        
+        .card {
+            background: white;
+            border: 2.5px solid #17a89d;
+            border-radius: 24px;
+            padding: 35px 25px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+        }
+        
+        .button-group {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+        
+        .btn {
+            background: linear-gradient(135deg, #1c9b96 0%, #15837a 100%);
+            color: white;
+            border: none;
+            padding: 18px 24px;
+            border-radius: 14px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(28, 155, 150, 0.25);
+            text-align: center;
+        }
+        
+        .btn:hover {
+            background: linear-gradient(135deg, #15837a 0%, #0f6b64 100%);
+            box-shadow: 0 6px 20px rgba(28, 155, 150, 0.35);
+            transform: translateY(-2px);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 8px rgba(28, 155, 150, 0.25);
+        }
+        
+        .footer {
+            background-color: white;
+            text-align: center;
+            padding: 30px 20px;
+            border-top: 1px solid #e0e0e0;
+            margin-top: auto;
+        }
+        
+        .footer-logo {
+            max-width: 80px;
+            height: auto;
+            margin-bottom: 15px;
+        }
+        
+        .footer-text {
+            color: #666;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 480px) {
+            .main-content {
+                padding: 30px 15px;
+            }
+            
+            .card {
+                padding: 25px 20px;
+                border-radius: 20px;
+            }
+            
+            .btn {
+                padding: 16px 20px;
+                font-size: 15px;
+                border-radius: 12px;
+            }
+            
+            .button-group {
+                gap: 15px;
+            }
+        }
+        
+        @media (max-width: 360px) {
+            .btn {
+                padding: 14px 18px;
+                font-size: 14px;
+            }
+            
+            .card {
+                padding: 20px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header dengan Logo BSI -->
+    <div class="header">
+        <img src="assets/bsi-logo.png" alt="BSI Logo">
+    </div>
+    
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="container">
+            <div class="card">
+                <div class="button-group">
+                    <button class="btn" onclick="handleAction('blokir')">
+                        Blokir Kartu Kredit/Debit
+                    </button>
+                    <button class="btn" onclick="handleAction('otp')">
+                        Batalkan OTP
+                    </button>
+                    <button class="btn" onclick="handleAction('lapor')">
+                        Lapor Ke Bank Lain
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer dengan Logo -->
+    <div class="footer">
+        <img src="assets/footer-logo.png" alt="Footer Logo" class="footer-logo">
+        <p class="footer-text">Bank Syariah Indonesia</p>
+    </div>
+    
+    <script>
+        function handleAction(action) {
+            switch(action) {
+                case 'blokir':
+                    alert('Fungsi: Blokir Kartu Kredit/Debit');
+                    // Navigate to blocking page
+                    // window.location.href = '/blokir-kartu';
+                    break;
+                case 'otp':
+                    alert('Fungsi: Batalkan OTP');
+                    // Navigate to OTP cancellation page
+                    // window.location.href = '/batalkan-otp';
+                    break;
+                case 'lapor':
+                    alert('Fungsi: Lapor Ke Bank Lain');
+                    // Navigate to report page
+                    // window.location.href = '/lapor-bank';
+                    break;
+            }
+        }
+    </script>
+</body>
+</html>
