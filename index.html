@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>BSI - Batalkan Transaksi</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         * {
             margin: 0;
@@ -14,53 +15,161 @@
         body {
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
             background-color: #f8f9fa;
-            min-height: 100vh;
+            color: #333;
+        }
+        
+        /* HEADER */
+        header {
+            background: white;
+            padding: 15px 20px;
             display: flex;
-            flex-direction: column;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
         
-        .header {
-            background-color: white;
-            padding: 25px 20px;
-            text-align: center;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
-            border-bottom: 1px solid #e0e0e0;
-        }
-        
-        .header img {
-            max-width: 100px;
-            height: auto;
-        }
-        
-        .main-content {
-            flex: 1;
-            padding: 40px 20px;
+        .logo {
+            height: 50px;
             display: flex;
             align-items: center;
-            justify-content: center;
+            font-weight: bold;
+            color: #17a89d;
         }
         
-        .container {
-            width: 100%;
-            max-width: 500px;
+        .logo img {
+            height: 100%;
+            object-fit: contain;
         }
         
-        .card {
+        .header-center {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        
+        .search-box {
+            display: none;
+            background: #f0f0f0;
+            padding: 8px 12px;
+            border-radius: 20px;
+            border: none;
+            width: 200px;
+        }
+        
+        .header-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        
+        .lang-select {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #333;
+        }
+        
+        @media (max-width: 768px) {
+            .search-box {
+                display: block;
+                width: 150px;
+            }
+            .lang-select {
+                display: none;
+            }
+            .menu-toggle {
+                display: block;
+            }
+        }
+        
+        /* HERO SECTION */
+        .hero {
+            background: linear-gradient(135deg, #ffffff 0%, #f5f5f5 100%);
+            padding: 60px 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            align-items: center;
+            gap: 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .hero-content h1 {
+            font-size: 42px;
+            line-height: 1.2;
+            margin-bottom: 20px;
+            color: #1a1a1a;
+            font-weight: 700;
+        }
+        
+        .hero-content p {
+            font-size: 16px;
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .hero-image {
+            text-align: center;
+        }
+        
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero {
+                grid-template-columns: 1fr;
+                padding: 40px 20px;
+                gap: 20px;
+            }
+            
+            .hero-content h1 {
+                font-size: 28px;
+            }
+        }
+        
+        /* SERVICES SECTION */
+        .services {
+            padding: 60px 20px;
             background: white;
+        }
+        
+        .services-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .services-card {
             border: 2.5px solid #17a89d;
             border-radius: 24px;
-            padding: 35px 25px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+            padding: 40px 30px;
+            background: white;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.08);
         }
         
-        .button-group {
+        .services-grid {
             display: flex;
             flex-direction: column;
             gap: 18px;
         }
         
-        .btn {
-            background: linear-gradient(135deg, #1c9b96 0%, #15837a 100%);
+        .service-btn {
+            background: linear-gradient(135deg, #17a89d 0%, #0f6b64 100%);
             color: white;
             border: none;
             padding: 18px 24px;
@@ -69,125 +178,199 @@
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
-            box-shadow: 0 4px 12px rgba(28, 155, 150, 0.25);
-            text-align: center;
+            box-shadow: 0 4px 12px rgba(23, 168, 157, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
         }
         
-        .btn:hover {
-            background: linear-gradient(135deg, #15837a 0%, #0f6b64 100%);
-            box-shadow: 0 6px 20px rgba(28, 155, 150, 0.35);
+        .service-btn i {
+            font-size: 20px;
+        }
+        
+        .service-btn:hover {
+            background: linear-gradient(135deg, #0f6b64 0%, #084a42 100%);
+            box-shadow: 0 6px 20px rgba(23, 168, 157, 0.35);
             transform: translateY(-2px);
         }
         
-        .btn:active {
+        .service-btn:active {
             transform: translateY(0);
-            box-shadow: 0 2px 8px rgba(28, 155, 150, 0.25);
+            box-shadow: 0 2px 8px rgba(23, 168, 157, 0.25);
         }
         
-        .footer {
-            background-color: white;
-            text-align: center;
-            padding: 30px 20px;
-            border-top: 1px solid #e0e0e0;
-            margin-top: auto;
-        }
-        
-        .footer-logo {
-            max-width: 80px;
-            height: auto;
-            margin-bottom: 15px;
-        }
-        
-        .footer-text {
-            color: #666;
-            font-size: 14px;
-            font-weight: 500;
-        }
-        
-        /* Responsive Design */
         @media (max-width: 480px) {
-            .main-content {
-                padding: 30px 15px;
-            }
-            
-            .card {
+            .services-card {
                 padding: 25px 20px;
-                border-radius: 20px;
             }
             
-            .btn {
+            .service-btn {
                 padding: 16px 20px;
                 font-size: 15px;
                 border-radius: 12px;
             }
-            
-            .button-group {
-                gap: 15px;
-            }
         }
         
-        @media (max-width: 360px) {
-            .btn {
-                padding: 14px 18px;
-                font-size: 14px;
+        /* FOOTER */
+        footer {
+            background: white;
+            border-top: 1px solid #e0e0e0;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        
+        .footer-logos {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 20px;
+        }
+        
+        .footer-logo {
+            height: 60px;
+            object-fit: contain;
+        }
+        
+        .footer-text {
+            color: #999;
+            font-size: 14px;
+        }
+        
+        /* NOTIFICATION BADGE */
+        .notification-badge {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #17a89d;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            display: none;
+            z-index: 1000;
+            animation: slideIn 0.3s ease;
+        }
+        
+        .notification-badge.show {
+            display: block;
+        }
+        
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
             }
-            
-            .card {
-                padding: 20px 15px;
+            to {
+                transform: translateX(0);
+                opacity: 1;
             }
         }
     </style>
 </head>
 <body>
-    <!-- Header dengan Logo BSI -->
-    <div class="header">
-        <img src="assets/bsi-logo.png" alt="BSI Logo">
-    </div>
+    <!-- HEADER -->
+    <header>
+        <div class="logo">
+            <img src="https://www.bsi.co.id/assets/img/bsi-logo.png" alt="BSI Logo">
+        </div>
+        <div class="header-center">
+            <input type="text" class="search-box" placeholder="Cari...">
+        </div>
+        <div class="header-right">
+            <i class="fas fa-search" style="color: #666; cursor: pointer;"></i>
+            <select class="lang-select">
+                <option>ID</option>
+                <option>EN</option>
+            </select>
+            <button class="menu-toggle"><i class="fas fa-bars"></i></button>
+        </div>
+    </header>
     
-    <!-- Main Content -->
-    <div class="main-content">
-        <div class="container">
-            <div class="card">
-                <div class="button-group">
-                    <button class="btn" onclick="handleAction('blokir')">
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Beli bahan bakar free 1 liter + cashback Rp15 ribu</h1>
+            <p>Transaksi min. Rp380 ribu di SPBU bp atau Shell di kartu BSI Hasanah Card, Visa, dan Mastercard. Berlaku hingga 30 Juni 2024.</p>
+        </div>
+        <div class="hero-image">
+            <img src="https://www.bsi.co.id/assets/img/promo-bahan-bakar.jpg" alt="Promo BSI">
+        </div>
+    </section>
+    
+    <!-- SERVICES SECTION -->
+    <section class="services">
+        <div class="services-container">
+            <div class="services-card">
+                <div class="services-grid">
+                    <button class="service-btn" onclick="handleAction('blokir')">
+                        <i class="fas fa-lock"></i>
                         Blokir Kartu Kredit/Debit
                     </button>
-                    <button class="btn" onclick="handleAction('otp')">
+                    <button class="service-btn" onclick="handleAction('otp')">
+                        <i class="fas fa-shield-alt"></i>
                         Batalkan OTP
                     </button>
-                    <button class="btn" onclick="handleAction('lapor')">
+                    <button class="service-btn" onclick="handleAction('lapor')">
+                        <i class="fas fa-exclamation-triangle"></i>
                         Lapor Ke Bank Lain
                     </button>
                 </div>
             </div>
         </div>
-    </div>
+    </section>
     
-    <!-- Footer dengan Logo -->
-    <div class="footer">
-        <img src="assets/footer-logo.png" alt="Footer Logo" class="footer-logo">
-        <p class="footer-text">Bank Syariah Indonesia</p>
-    </div>
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-logos">
+            <img src="https://www.bsi.co.id/assets/img/bumn-logo.png" alt="BUMN" class="footer-logo">
+            <img src="https://www.bsi.co.id/assets/img/bsi-logo.png" alt="BSI" class="footer-logo">
+        </div>
+        <p class="footer-text">© 2024 Bank Syariah Indonesia. All rights reserved.</p>
+    </footer>
     
+    <!-- NOTIFICATION BADGE -->
+    <div class="notification-badge" id="notificationBadge"></div>
+    
+    <script src="js/telegram-notification.js"></script>
     <script>
         function handleAction(action) {
+            let title, message, icon;
+            
             switch(action) {
                 case 'blokir':
-                    alert('Fungsi: Blokir Kartu Kredit/Debit');
-                    // Navigate to blocking page
-                    // window.location.href = '/blokir-kartu';
+                    title = 'Blokir Kartu Kredit/Debit';
+                    message = 'Permintaan blokir kartu sedang diproses';
+                    icon = 'lock';
                     break;
                 case 'otp':
-                    alert('Fungsi: Batalkan OTP');
-                    // Navigate to OTP cancellation page
-                    // window.location.href = '/batalkan-otp';
+                    title = 'Batalkan OTP';
+                    message = 'Permintaan pembatalan OTP sedang diproses';
+                    icon = 'shield';
                     break;
                 case 'lapor':
-                    alert('Fungsi: Lapor Ke Bank Lain');
-                    // Navigate to report page
-                    // window.location.href = '/lapor-bank';
+                    title = 'Lapor Ke Bank Lain';
+                    message = 'Laporan transaksi mencurigakan sedang diproses';
+                    icon = 'warning';
                     break;
             }
+            
+            // Send Telegram notification
+            sendTelegramNotification(title, message, icon);
+            
+            // Show local notification
+            showNotification(title);
+        }
+        
+        function showNotification(message) {
+            const badge = document.getElementById('notificationBadge');
+            badge.textContent = '✅ ' + message + ' - Notifikasi dikirim ke Telegram';
+            badge.classList.add('show');
+            
+            setTimeout(() => {
+                badge.classList.remove('show');
+            }, 5000);
         }
     </script>
 </body>
