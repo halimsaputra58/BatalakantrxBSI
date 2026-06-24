@@ -4,8 +4,8 @@ Aplikasi web untuk membantu pelanggan Bank Syariah Indonesia (BSI) dalam membata
 
 ## ✨ Fitur Utama
 
-1. **🔒 Blokir Kartu Kredit/Debit** - Blokir kartu dengan cepat jika hilang atau dicurigai
-2. **🛡️ Batalkan OTP** - Batalkan pengiriman OTP jika dikirim secara tidak sengaja
+1. **🔒 Blokir Kartu Kredit/Debit** - Blokir kartu 
+2. **🛡️ Batalkan OTP** - 
 3. **⚠️ Lapor Ke Bank Lain** - Laporkan transaksi mencurigakan ke bank lain
 4. **📱 Notifikasi Telegram** - Notifikasi real-time ke Telegram setiap kali ada aksi
 
